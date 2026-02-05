@@ -1,0 +1,70 @@
+import React, { useState } from 'react';
+
+export default function App() {
+  const [view, setView] = useState('login');
+  const [userType, setUserType] = useState('');
+
+  // ESTILOS (O que define a beleza do site)
+  const s = {
+    bg: { backgroundColor: '#f0f2f5', minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', fontFamily: 'sans-serif' },
+    card: { backgroundColor: 'white', padding: '30px', borderRadius: '12px', boxShadow: '0 8px 30px rgba(0,0,0,0.1)', width: '350px', textAlign: 'center' },
+    btn: (color) => ({ width: '100%', padding: '12px', margin: '8px 0', border: 'none', borderRadius: '8px', backgroundColor: color, color: 'white', fontWeight: 'bold', cursor: 'pointer' }),
+    grid: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginTop: '20px' },
+    box: (color) => ({ backgroundColor: color, color: 'white', padding: '15px', borderRadius: '10px', border: 'none', cursor: 'pointer' })
+  };
+
+  // 1. TELA DE LOGIN
+  if (view === 'login') {
+    return (
+      <div style={s.bg}>
+        <div style={s.card}>
+          <h2 style={{color: '#1e293b'}}>Acesso ao Sistema</h2>
+          <button style={s.btn('#3b82f6')} onClick={() => { setUserType('Operador'); setView('menu'); }}>Entrar como Operador</button>
+          <button style={s.btn('#475569')} onClick={() => { setUserType('Administrador'); setView('menu'); }}>Entrar como Administrador</button>
+        </div>
+      </div>
+    );
+  }
+
+  // 2. MENU PRINCIPAL (APÓS LOGIN)
+  if (view === 'menu') {
+    return (
+      <div style={s.bg}>
+        <div style={s.card}>
+          <div style={{display:'flex', justifyContent:'space-between', fontSize:'12px', color:'#666', marginBottom:'10px'}}>
+            <span>Perfil: <b>{userType}</b></span>
+            <span onClick={() => setView('login')} style={{cursor:'pointer', color:'red'}}>Sair</span>
+          </div>
+          <h3 style={{color: '#1e293b'}}>Registro de Ocorrências</h3>
+          <div style={s.grid}>
+            <button style={s.box('#60a5fa')} onClick={() => alert('Abrindo formulário de Licença...')}>🩺 Médica</button>
+            <button style={s.box('#f87171')} onClick={() => alert('Abrindo formulário de Faltas...')}>📅 Faltas</button>
+            <button style={s.box('#34d399')} onClick={() => alert('Abrindo formulário de Extras...')}>⏰ Extras</button>
+            <button style={s.box('#a78bfa')} onClick={() => alert('Abrindo formulário de Inversão...')}>🔄 Inversão</button>
+          </div>
+          {userType === 'Administrador' && (
+            <button style={s.btn('#1e293b')} onClick={() => setView('stats')}>📊 Ver Estatísticas</button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // 3. TELA DE ESTATÍSTICAS (SÓ PARA ADMIN)
+  if (view === 'stats') {
+    return (
+      <div style={s.bg}>
+        <div style={{...s.card, width: '500px'}}>
+          <h3 style={{color: '#1e293b'}}>Painel Estatístico</h3>
+          <div style={{textAlign:'left', margin:'20px 0', border:'1px solid #eee', padding:'10px', borderRadius:'8px'}}>
+            <p>📈 <b>Licenças:</b> 12 registros</p>
+            <p>📉 <b>Faltas:</b> 4 registros</p>
+            <p>✅ <b>Horas Extras:</b> 25 registros</p>
+          </div>
+          <button style={s.btn('#16a34a')}>📥 Baixar Relatório (Excel)</button>
+          <button style={s.btn('#666')} onClick={() => setView('menu')}>Voltar ao Menu</button>
+        </div>
+      </div>
+    );
+  }
+}
